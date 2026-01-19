@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Investigation System</title>
+    <link rel="stylesheet" href="project.css">
+    
+    <script src="https://cdn.sheetjs.com/xlsx-0.19.3/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Crime Investigation System</h2>
+        <ul>
+            <li data-page="dashboard">🏠 Dashboard</li>
+            <li data-page="officers">👮 Officers</li>
+            <li data-page="cases">📁 Cases</li>
+            <li data-page="criminals">🔫 Criminals</li>
+            <li data-page="evidence">🔍 Evidence</li>
+            <li data-page="victims">🩹 Victims</li>
+            <li data-page="caseTeams">👥 Case Teams</li>
+            <li data-page="charges">⚖️ Charges</li>
+            <li>🚪 Logout</li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="dashboard">
+            <h1>Dashboard</h1>
+            <div class="stat-grid">
+                <div class="stat-card"><h3>📂 Total Cases</h3><p id="totalCases">0</p></div>
+                <div class="stat-card"><h3>🔍 Active Cases</h3><p id="activeCases">0</p></div>
+                <div class="stat-card">
+                    <h3>⛓️ Criminals in Custody</h3>
+                    <p id="criminalsInCustody">0</p>
+                </div>
+                <div class="stat-card"><h3>👮 Total Officers</h3><p id="totalOfficers">0</p></div>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Case Number</th><th>Title</th><th>Status</th></tr>
+                </thead>
+                <tbody>
+                
+                </tbody>
+            </table>
+        </div>
+
+
+        <div id="cases" style="display: none;">
+            <div class="header">
+                <input class="form-input search-bar" type="text" placeholder="Search cases">
+                <button class="action-button open-addCase-modal">Add Case</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Case Number</th><th>Title</th><th>Type</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            
+            <!-- Case Modal -->
+            <div class="modal-overlay" id="addCaseModal">
+                <div class="modal-content">
+                    <h3>Add Case</h3>
+                    <form id="caseForm">
+                        <input class="form-input" type="text" name="title" id="caseTitle" placeholder="Case Title" required>
+                        <select class="form-input" name="type" id="caseType" required>
+                            <option disabled selected>Select Type</option>
+                            <option>Robbery</option>
+                            <option>Homicide</option>
+                        </select>
+                        <select class="form-input" name="status" id="caseStatus" required>
+                            <option disabled selected>Select Status</option>
+                            <option>Open</option>
+                            <option>Closed</option>
+                            <option>Under Investigation</option>
+                        </select>
+                        <button class="action-button" type="submit">Save</button>
+                        <button class="action-button modal-close" type="button">Close</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Victims Management -->
+        <div id="victims" style="display: none;">
+            <div class="header">
+                <input class="form-input search-bar" type="text" placeholder="Search by Name">
+                <button class="action-button open-addVictim-modal">Add Victim</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Name</th><th>Linked Case</th><th>Contact Info</th><th>Statement Preview</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            
+            <div class="modal-overlay" id="addVictimModal">
+                <div class="modal-content">
+                    <h3>Add Victim</h3>
+                    <form id="victimForm">
+                        <input class="form-input" type="text" name="name" placeholder="Full Name">
+                        <input class="form-input" type="date" name="dob">
+                        <input class="form-input" type="text" name="contact" placeholder="Contact Info">
+                        <input class="form-input" type="text" name="ppp" placeholder="Case Number">
+                        <textarea class="form-input" name="statement" placeholder="Statement"></textarea>
+                        <button class="action-button" type="submit">Save</button>
+                        <button class="action-button modal-close" type="button">Close</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Criminals Management -->
+        <div id="criminals" style="display: none;">
+            <div class="header">
+                <input class="form-input search-bar" type="text" placeholder="Search by Name/Alias">
+                <button class="action-button open-addCriminal-modal" id="createCriminalBtn">Add Criminal</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Full Name</th><th>Linked Case</th><th>Nationality</th><th>Status</th><th>Description</th><th>Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            
+            <div class="modal-overlay" id="addCriminalModal">
+                <div class="modal-content">
+                    <h3>Add Criminal</h3>
+                    <form id="criminalForm">
+                        <input class="form-input" type="text" name="name" placeholder="Full Name">
+                        <input class="form-input" type="text" name="zzz" placeholder="Linked Case">                        
+                        <input class="form-input" type="text" name="nationality" placeholder="Nationality">
+                        <select class="form-input" name="status" id="sss" placeholder="status">
+                            <option>In Custody</option>
+                            <option>At Large</option>
+                        </select>
+                        <textarea class="form-input" name="Description" placeholder="Description"></textarea>
+                        <input class="form-input" type="date" name="dob">
+                        <button class="action-button" type="submit">Save</button>
+                        <button class="action-button modal-close" type="button">Close</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+                                                     <!-- Officers Management -->
+        <div id="officers" style="display: none;">
+            <div class="header">
+                <input class="form-input search-bar" type="text" placeholder="Search by Name/Badge">
+                <button class="action-button open-addOfficer-modal">Add Officer</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Badge Number</th><th>Full Name</th><th>Rank</th><th>Department</th><th>Phone</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div class="modal-overlay" id="addOfficerModal">
+                <div class="modal-content">
+                    <h3>Add Officer</h3>
+                    <form id="officerForm">
+                        <input class="form-input" type="text" name="badge" placeholder="Badge Number">
+                        <input class="form-input" type="text" name="name" placeholder="Full Name">
+                        <select class="form-input" name="rank">
+                            <option>Sergeant</option>
+                            <option>Detective</option>
+                            <option>Lieutenant</option>
+                            <option>Captain</option>
+                        </select>
+                        <input class="form-input" type="text" name="department" placeholder="Department">
+                        <input class="form-input" type="text" name="phone" placeholder="Phone">
+                        <button class="action-button" type="submit">Save</button>
+                        <button class="action-button modal-close" type="button">Close</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Evidence Management -->
+        <div id="evidence" style="display: none;">
+            <div class="header">
+                <input class="form-input search-bar" type="text" placeholder="Search by Evidence Type/Case">
+                <button class="action-button open-addEvidence-modal">Add Evidence</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Description</th><th>Linked Case</th><th>Instrument</th><th>Storage Location</th><th>Collection Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div class="modal-overlay" id="addEvidenceModal">
+                <div class="modal-content">
+                    <h3>Add Evidence</h3>
+                    <form id="evidenceForm">
+                        <textarea class="form-input" name="description" placeholder="Description"></textarea>
+                        <select class="form-input" name="Instrument">
+                            <option>Weapon</option>
+                            <option>Document</option>
+                            <option>Digital</option>
+                            <option>Biological</option>
+                            <option>Other</option>
+                        </select>
+                        <input class="form-input" type="date" name="collectionDate">
+                        <input class="form-input" type="text" name="ccc" placeholder="Linked Case">
+                        <input class="form-input" type="text" name="storageLocation" placeholder="storageLocation">
+                        <button class="action-button" type="submit">Save</button>
+                        <button class="action-button modal-close" type="button">Close</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charges Management -->
+        <div id="charges" style="display: none;">
+            <div class="header">
+                <input class="form-input search-bar" type="text" placeholder="Search by Criminal Name/Case Number">
+                <button class="action-button open-addCharge-modal">Add Charge</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Charge ID</th><th>Criminal Name</th><th>Case Number</th><th>Description</th><th>Date Charged</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div class="modal-overlay" id="addChargeModal">
+                <div class="modal-content">
+                    <h3>Add Charge</h3>
+                    <form id="chargeForm">
+                        <input class="form-input" type="text" name="chargeId" placeholder="Charge ID">
+                        <input class="form-input" type="text" name="cname" placeholder="criminal name">
+                        <input class="form-input" type="text" name="ddd" placeholder="case number">
+                        <textarea class="form-input" name="description" placeholder="Charge Description"></textarea>
+                        <input class="form-input" type="date" name="dateCharged">
+                        <button class="action-button" type="submit" id="createCriminalB">Save</button>
+                        <button class="action-button modal-close" type="button">Close</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Case Teams Management -->
+        <div id="caseTeams" style="display: none;">
+            <div class="header">
+                <input class="form-input search-bar" type="text" placeholder="Search by Case Number/Officer Name">
+                <button class="action-button open-assignOfficer-modal">Assign Officer</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr><th>Case Number</th><th>Officer Name</th><th>Role</th><th>Assigned Date</th><th>Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <div class="modal-overlay" id="assignOfficerModal">
+                <div class="modal-content">
+                    <h3>Assign Officer</h3>
+                    <form id="assignOfficerForm">
+                        <select class="form-input" name="case">
+                            <option value="">Select Case</option>
+                        </select>
+                        <select class="form-input" name="officer">
+                            <option value="">Select Officer</option>
+                        </select>
+                        <select class="form-input" name="role">
+                            <option>Lead Investigator</option>
+                            <option>Support</option>
+                            <option>Forensic Analyst</option>
+                        </select>
+                        <input class="form-input" type="date" name="assignedDate">
+                        <button class="action-button" type="submit">Save</button>
+                        <button class="action-button modal-close" type="button">Close</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        
+        <div id="caseDetails" style="display: none;">
+            <h2>Case Details</h2>
+            <div class="tabs">
+                <button class="tab-button" data-tab="assignedTeam">Assigned Team</button>
+                <button class="tab-button" data-tab="charges">Charges</button>
+            </div>
+            <div class="tab-content" id="assignedTeam" style="display: none;">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Officer Name</th><th>Role</th><th>Assigned Date</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div class="tab-content" id="charges" style="display: none;">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Charge ID</th><th>Criminal Name</th><th>Severity</th><th>Statute</th><th>Date Charged</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+<script src="project.js"></script>
+</body>
+</html>      

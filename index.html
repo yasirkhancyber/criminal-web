@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Investigation System</title>
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+<body>
+    <div class="container">
+        <div class="banner">
+            <div class="banner-content">
+                <h1>Crime Investigation System</h1>
+                <p>Advanced platform for law enforcement professionals to manage cases, track evidence, and collaborate on investigations with the highest level of security.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Military-grade encryption for sensitive data protection</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-database"></i>
+                        <span>Centralized evidence management system</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-user-secret"></i>
+                        <span>Unify your case workflow under one smart platform.</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-search"></i>
+                        <span>Advanced system for storing data</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="form-container">
+        
+            <div class="form-section active" id="login-section">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h2>Secure Login</h2>
+                </div>
+                
+                <div id="login-message" class="message">
+                
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="login-username" placeholder="Enter your username" autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Enter your password">
+                    <span class="password-toggle" id="login-toggle-password">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                </div>
+                
+                <button onclick="login()">Login</button>
+                
+                <div class="form-footer">
+                    Don't have an account? <a onclick="showCreateAccount()">Create one</a>
+                </div>
+            </div>
+            
+            
+            <div class="form-section" id="create-account-section">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="create-progress"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <span class="step active">Credentials</span>
+                        <span class="step">Security</span>
+                        <span class="step">Complete</span>
+                    </div>
+                </div>
+                
+                <div class="form-title">Create Account</div>
+                
+                <div id="create-message" class="message">
+            
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="new-username" placeholder="Choose a username" autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="new-password" placeholder="Create a password" oninput="checkPasswordStrength()">
+                    <span class="password-toggle" id="create-toggle-password">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                    <div class="password-strength">
+                        <div class="strength-meter" id="password-strength"></div>
+                    </div>
+                    <div class="strength-text" id="password-strength-text">Password strength</div>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="confirm-password" placeholder="Confirm password">
+                </div>
+                
+                <div class="security-tips">
+                    <h4>Password Security Tips:</h4>
+                    <ul>
+                        <li>Use at least 8 characters</li>
+                        <li>Include numbers, uppercase and lowercase letters</li>
+                        <li>Add special characters like !@#$%^&*</li>
+                        <li>Avoid common words or personal information</li>
+                    </ul>
+                </div>
+                
+                <button onclick="createAccount()">Create Account</button>
+                
+                <button class="secondary" onclick="showLogin()">
+                    <i class="fas fa-arrow-left"></i> Back to Login
+                </button>
+            </div>
+            
+            
+            <div class="form-section" id="success-section">
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" style="width: 100%"></div>
+                    </div>
+                    <div class="progress-steps">
+                        <span class="step active">Credentials</span>
+                        <span class="step active">Security</span>
+                        <span class="step active">Complete</span>
+                    </div>
+                </div>
+                
+                <div class="logo">
+                    <i class="fas fa-check-circle"></i>
+                    <h2>Account Created</h2>
+                </div>
+                
+                <div class="message success">
+                    <i class="fas fa-check-circle"></i>
+                    <p>Your account has been successfully created!</p>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="success-username" readonly>
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="text" id="success-password" readonly>
+                </div>
+                
+                <!-- <div class="message info">
+                    <p><i class="fas fa-info-circle"></i> These credentials are temporary and will reset when you close the browser.</p>
+                </div> -->
+                
+                <button onclick="goToLogin()">Login Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        
+        let sessionUsername = '';
+        let sessionPassword = '';
+        
+    
+        const loginSection = document.getElementById('login-section');
+        const createAccountSection = document.getElementById('create-account-section');
+        const successSection = document.getElementById('success-section');
+        const loginMessage = document.getElementById('login-message');
+        const createMessage = document.getElementById('create-message');
+        const progressBar = document.getElementById('create-progress');
+        
+        
+        document.getElementById('login-toggle-password').addEventListener('click', function() {
+            togglePasswordVisibility('login-password', this);
+        });
+        
+        
+        document.getElementById('create-toggle-password').addEventListener('click', function() {
+            togglePasswordVisibility('new-password', this);
+        });
+        
+        
+        document.getElementById('login-password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') login();
+        });
+        
+        document.getElementById('confirm-password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') createAccount();
+        });
+        
+        function togglePasswordVisibility(inputId, toggleElement) {
+            const passwordInput = document.getElementById(inputId);
+            const icon = toggleElement.querySelector('i');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+        
+        function showMessage(element, message, type) {
+            element.innerHTML = message;
+           element.className = `message ${type}`;
+
+            element.style.display = 'block';
+            
+            
+            setTimeout(() => {
+                element.style.display = 'none';
+            }, 5000);
+        }
+        
+        function showCreateAccount() {
+            loginSection.classList.remove('active');
+            createAccountSection.classList.add('active');
+            successSection.classList.remove('active');
+            
+            
+            document.getElementById('new-username').value = '';
+            document.getElementById('new-password').value = '';
+            document.getElementById('confirm-password').value = '';
+            createMessage.style.display = 'none';
+            
+            
+            progressBar.style.width = '33%';
+        }
+        
+        function showLogin() {
+            loginSection.classList.add('active');
+            createAccountSection.classList.remove('active');
+            successSection.classList.remove('active');
+            
+            
+            loginMessage.style.display = 'none';
+        }
+        
+        function checkPasswordStrength() {
+            const password = document.getElementById('new-password').value;
+            const strengthBar = document.getElementById('password-strength');
+            const strengthText = document.getElementById('password-strength-text');
+            
+            
+            strengthBar.className = 'strength-meter';
+            
+            if (password.length === 0) {
+                strengthText.textContent = 'Password strength';
+                return;
+            }
+            
+           // Should understand that
+            let strength = 0;
+            if (password.length >= 8) strength += 1;
+            if (/[A-Z]/.test(password)) strength += 1;
+            if (/[0-9]/.test(password)) strength += 1;
+            if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+            
+            // Update UI by rrr
+            if (strength < 2) {
+                strengthBar.className = 'strength-meter strength-weak';
+                strengthText.textContent = 'Weak password';
+                strengthText.style.color = '#ff5252';
+            } else if (strength < 4) {
+                strengthBar.className = 'strength-meter strength-medium';
+                strengthText.textContent = 'Medium strength';
+                strengthText.style.color = '#ffb142';
+            } else {
+                strengthBar.className = 'strength-meter strength-strong';
+                strengthText.textContent = 'Strong password';
+                strengthText.style.color = '#2ed573';
+            }
+        }
+        
+        function createAccount() {
+            const username = document.getElementById('new-username').value.trim();
+            const password = document.getElementById('new-password').value.trim();
+            const confirmPassword = document.getElementById('confirm-password').value.trim();
+            
+            // Validation by rrr
+            if (!username || !password || !confirmPassword) {
+                showMessage(createMessage, 'All fields are required', 'error');
+                return;
+            }
+            
+            if (username.length < 4) {
+                showMessage(createMessage, 'Username must be at least 4 characters', 'error');
+                return;
+            }
+            
+            if (password.length < 8) {
+                showMessage(createMessage, 'Password must be at least 8 characters', 'error');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                showMessage(createMessage, 'Passwords do not match', 'error');
+                return;
+            }
+            
+            
+            progressBar.style.width = '66%';
+            
+        
+            setTimeout(() => {
+                
+                sessionUsername = username;
+                sessionPassword = password;
+                
+                
+                progressBar.style.width = '100%';
+                
+                
+                setTimeout(() => {
+                    loginSection.classList.remove('active');
+                    createAccountSection.classList.remove('active');
+                    successSection.classList.add('active');
+                    
+                    
+document.getElementById('success-username').value = `Username: ${sessionUsername}`;                     
+document.getElementById('success-password').value = `Password: ${sessionPassword}`;
+
+                }, 500);
+            }, 800);
+        }
+        
+        function goToLogin() {
+            loginSection.classList.add('active');
+            createAccountSection.classList.remove('active');
+            successSection.classList.remove('active');
+            
+            
+            document.getElementById('login-username').value = sessionUsername;
+            document.getElementById('login-password').value = sessionPassword;
+            
+            
+            showMessage(loginMessage, 'Account created! You can now login', 'success');
+        }
+        
+        function login() {
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            
+        
+            loginMessage.style.display = 'none';
+            
+            
+            if (!username && !password) {
+                showMessage(loginMessage, 'Please enter your credentials', 'error');
+                return;
+            }
+            
+            
+            if (!sessionUsername || !sessionPassword) {
+                showMessage(loginMessage, 'No account exists. Please create one first.', 'error');
+                return;
+            }
+        
+        
+            if (username === sessionUsername && password === sessionPassword) {
+                showMessage(loginMessage, 'Login successful! Redirecting...', 'success');
+                
+                
+                setTimeout(() => {
+                    // alert("Welcome ! You would now be redirected to the dashboard.");
+                    window.location.href = "project.html";
+                }, 1500);
+            } else {
+                showMessage(loginMessage, 'Invalid username or password', 'error');
+            }
+        }
+    </script>
+</body>
+</html>
